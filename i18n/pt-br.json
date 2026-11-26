@@ -1,10 +1,12 @@
 {
 	"@metadata": {
 		"authors": [
-			"Eduardoaddad"
+			"Eduardoaddad",
+			"Felipe L. Ewald"
 		]
 	},
 	"wbedtf-desc": "Adiciona ao Wikibase suporte do padrão EDTF por meio de um tipo de dados especializado",
 	"datatypes-type-edtf": "Data/Hora EDTF",
-	"wikibase-listdatatypes-edtf-head": "Data/Hora EDTF"
+	"wikibase-listdatatypes-edtf-head": "Data/Hora EDTF",
+	"wikibase-listdatatypes-edtf-body": "<p>Uma data ou hora no formato [https://www.loc.gov/standards/datetime/ Formato Estendido de Data/Hora (EDTF)].</p><p>Esse formato está disponível porque a [https://github.com/ProfessionalWiki/WikibaseEdtf extensão EDTF do Wikibase] está ativada. Consulte a [https://professional.wiki/en/extension/wikibase-edtf documentação] da extensão para obter mais informações sobre o uso.</p>"
 }
