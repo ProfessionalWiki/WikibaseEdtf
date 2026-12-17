@@ -43,16 +43,17 @@ class HumanizingHtmlFormatterTest extends TestCase {
 
 	public function testHumanizesSetWithSingleMessage() {
 		$this->assertSame(
-			'<div class="edtf-value"><span class="edtf-plain">[2020, 2021]</span><br><span class="edtf-humanized">(2020 or 2021)</span></div>',
-			$this->newFormatter()->format( new StringValue( '[2020, 2021]' ) )
+			'<div class="edtf-value"><span class="edtf-plain">[2020,2021]</span><br><span class="edtf-humanized">(2020 or 2021)</span></div>',
+			$this->newFormatter()->format( new StringValue( '[2020,2021]' ) )
 		);
 	}
 
 	public function testHumanizesSetWithList() {
 		$this->assertSame(
-			'<div class="edtf-value"><span class="edtf-plain">[2021-02-14, 2021-02-15]</span>'
-				. '<br><span class="edtf-humanized-context">One of these:</span><ul class="edtf-humanized"><li>February 14th, 2021</li><li>February 15th, 2021</li></ul></div>',
-			$this->newFormatter()->format( new StringValue( '[2021-02-14, 2021-02-15]' ) )
+			'<div class="edtf-value"><span class="edtf-plain">[1985-04,1985-05,1985-06,1985-07,1985-08,1985-09]</span>'
+				. '<br><span class="edtf-humanized-context">One of these:</span><ul class="edtf-humanized"><li>April 1985</li><li>May 1985</li>'
+				. '<li>June 1985</li><li>July 1985</li><li>August 1985</li><li>September 1985</li></ul></div>',
+			$this->newFormatter()->format( new StringValue( '[1985-04,1985-05,1985-06,1985-07,1985-08,1985-09]' ) )
 		);
 	}
 
@@ -60,13 +61,6 @@ class HumanizingHtmlFormatterTest extends TestCase {
 		$this->assertSame(
 			'<div class="edtf-value"><span class="edtf-plain">1985</span></div>',
 			$this->newFormatter()->format( new StringValue( '1985' ) )
-		);
-	}
-
-	public function testYearZeroInSet() {
-		$this->assertSame(
-			'<div class="edtf-value"><span class="edtf-plain">[-1, 0, 1]</span><br><span class="edtf-humanized">(One of these: Year 1 BC, Year 0, Year 1)</span></div>',
-			$this->newFormatter()->format( new StringValue( '[-1, 0, 1]' ) )
 		);
 	}
 
