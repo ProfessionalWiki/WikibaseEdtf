@@ -1,0 +1,11 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"wbedtf-desc": "مخصوص ڈیٹا قسم راہیں Wikibase وچ EDTF معیار دی حمایت شامل کریندے",
+	"datatypes-type-edtf": "EDTF تریخ/ویلہ",
+	"wikibase-listdatatypes-edtf-head": "EDTF تریخ/ویلہ",
+	"wikibase-listdatatypes-edtf-body": "<p>[https://www.loc.gov/standards/datetime/ توسیعی تریخ/ویلہ فارمیٹ (EDTF)] فارمیٹ وچ تریخ یا ویلہ۔</p>\nایہ فارمیٹ ایں کیتے موجود ہے جو [https://github.com/ProfessionalWiki/WikibaseEdtf Wikibase EDTF توسیع] فعال ہے۔ ورتݨ بارے ودھ معلومات کیتے توسیع دی [https://professional.wiki/en/extension/wikibase-edtf دستاویزات] ݙیکھو۔</p>"
+}
