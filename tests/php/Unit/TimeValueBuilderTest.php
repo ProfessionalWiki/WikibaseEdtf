@@ -6,6 +6,7 @@ namespace Wikibase\EDTF\Tests\Unit;
 
 use DataValues\TimeValue;
 use EDTF\EdtfFactory;
+use EDTF\Model\Set;
 use PHPUnit\Framework\TestCase;
 use Wikibase\EDTF\Services\TimeValueBuilder;
 
@@ -61,10 +62,10 @@ class TimeValueBuilderTest extends TestCase {
 		);
 	}
 
-	public function testShortYear(): void {
+	public function testTwoDigitYear(): void {
 		$this->assertEquals(
 			$this->newTimeValue( '+0012-00-00T00:00:00Z', 0, TimeValue::PRECISION_YEAR ),
-			$this->edtfToTimeValue( '12' )
+			$this->edtfToTimeValue( '0012' )
 		);
 	}
 
@@ -96,7 +97,18 @@ class TimeValueBuilderTest extends TestCase {
 				$this->newTimeValue( '+2022-01-00T00:00:00Z', 0, TimeValue::PRECISION_MONTH ),
 				$this->newTimeValue( '+2023-03-13T00:00:00Z', 0, TimeValue::PRECISION_DAY )
 			],
-			$this->edtfToMultipleTimeValues( '[2021, 2022-01, 2023-03-13]' )
+			$this->edtfToMultipleTimeValues( '[2021,2022-01,2023-03-13]' )
+		);
+	}
+
+	public function testSetWithTooManyDatesToListHasNoTimeValues(): void {
+		if ( !defined( Set::class . '::MAX_DATES' ) ) {
+			$this->markTestSkipped( 'EDTF 3 lists every date of a set' );
+		}
+
+		$this->assertSame(
+			[],
+			$this->edtfToMultipleTimeValues( '[1000-01-01..2000-12-30]' )
 		);
 	}
 
@@ -153,6 +165,13 @@ class TimeValueBuilderTest extends TestCase {
 		$this->assertSame(
 			[], // This cannot be represented with a TimeValue
 			$this->edtfToMultipleTimeValues( 'XXXX-12-XX' )
+		);
+	}
+
+	public function testUnknownYear(): void {
+		$this->assertSame(
+			[],
+			$this->edtfToMultipleTimeValues( 'XXXX' )
 		);
 	}
 

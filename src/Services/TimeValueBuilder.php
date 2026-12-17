@@ -34,7 +34,7 @@ class TimeValueBuilder {
 		try {
 			return $this->edtfValueToTimeValues( $parsingResult->getEdtfValue() );
 		}
-		catch ( \InvalidArgumentException $ex ) {
+		catch ( \InvalidArgumentException | \OverflowException $ex ) {
 			return [];
 		}
 	}
@@ -96,8 +96,8 @@ class TimeValueBuilder {
 	}
 
 	private function buildDateString( ExtDate $edtf ): string {
-		if ( $edtf->getYear() === null ) {
-			throw new \InvalidArgumentException( 'Null years are not supported by Wikibase' );
+		if ( $edtf->getYear() === null || $edtf->getUnspecifiedDigit()->fullyUnspecifiedYear() ) {
+			throw new \InvalidArgumentException( 'Unknown years are not supported by Wikibase' );
 		}
 
 		return sprintf(
