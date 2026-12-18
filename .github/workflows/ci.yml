@@ -14,6 +14,7 @@ jobs:
     name: "PHPUnit: MW ${{ matrix.mw }}, PHP ${{ matrix.php }}"
 
     strategy:
+      fail-fast: false
       matrix:
         include:
           - mw: 'REL1_40'
@@ -25,6 +26,12 @@ jobs:
           - mw: 'REL1_43'
             php: 8.3
           - mw: 'REL1_44'
+            php: 8.4
+          - mw: 'REL1_45'
+            php: 8.3
+          - mw: 'REL1_46'
+            php: 8.4
+          - mw: 'REL1_47'
             php: 8.4
 
     runs-on: ubuntu-latest
