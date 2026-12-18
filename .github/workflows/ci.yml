@@ -61,7 +61,7 @@ jobs:
             mediawiki
             !mediawiki/extensions/
             !mediawiki/vendor/
-          key: mw_${{ matrix.mw }}-php${{ matrix.php }}-v4
+          key: mw_${{ matrix.mw }}-php${{ matrix.php }}-v5
 
       - name: Cache Composer cache
         uses: actions/cache@v4
@@ -86,5 +86,11 @@ jobs:
         run: composer update
 
       - name: Run PHPUnit
-        run: php tests/phpunit/phpunit.php -c extensions/WikibaseEdtf/
+        run: |
+          # MediaWiki 1.46 removed this entry point in favour of a generated PHPUnit config.
+          if [ -f tests/phpunit/phpunit.php ]; then
+            php tests/phpunit/phpunit.php -c extensions/WikibaseEdtf/
+          else
+            composer phpunit -- extensions/WikibaseEdtf/tests/
+          fi
 
