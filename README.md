@@ -83,7 +83,8 @@ You can verify the extension was enabled successfully by opening your wiki's "Sp
 
 ## Running the tests
 
-* PHP tests: `php tests/phpunit/phpunit.php -c extensions/WikibaseEdtf/`
+* PHP tests on MediaWiki 1.45 or earlier: `php tests/phpunit/phpunit.php -c extensions/WikibaseEdtf/`
+* PHP tests on MediaWiki 1.46 or later: `composer phpunit -- extensions/WikibaseEdtf/tests/`
 
 ## Release notes
 
