@@ -12,6 +12,9 @@ mv mediawiki-$MW_BRANCH mediawiki
 
 cd mediawiki
 
+# Wikibase 1.45 and later require wmde/php-vuejs-templating 2.2, which has only beta releases.
+composer config minimum-stability beta
+
 composer install
 php maintenance/install.php --dbtype sqlite --dbuser root --dbname mw --dbpath $(pwd) --pass AdminPassword WikiName AdminUser
 
