@@ -2,7 +2,7 @@
 	"name": "Wikibase EDTF",
 	"type": "wikibase",
 
-	"version": "3.1.0",
+	"version": "3.1.1",
 
 	"author": [
 		"[https://www.EntropyWins.wtf/mediawiki Jeroen De Dauw]",

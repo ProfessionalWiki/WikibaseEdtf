@@ -52,7 +52,7 @@ note that if you are using OPTIONAL on the property, then you need to move the F
 Platform requirements for the latest version:
 
 * [PHP] 7.4 or later, including PHP 8.x, tested up to PHP 8.4
-* [MediaWiki] 1.40 up to 1.44
+* [MediaWiki] 1.40 up to 1.47
 * [Wikibase Repository] compatible with your MediaWiki version
 
 See the [release notes](#release-notes) for more information on the different versions of this extension.
@@ -87,6 +87,10 @@ You can verify the extension was enabled successfully by opening your wiki's "Sp
 * PHP tests on MediaWiki 1.46 or later: `composer phpunit -- extensions/WikibaseEdtf/tests/`
 
 ## Release notes
+
+### Version 3.1.1 - 2026-12-18
+
+* Added support for MediaWiki and Wikibase 1.45, 1.46, and 1.47
 
 ### Version 3.1.0 - 2026-12-17
 
