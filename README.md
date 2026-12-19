@@ -88,7 +88,7 @@ You can verify the extension was enabled successfully by opening your wiki's "Sp
 
 ## Release notes
 
-### Version 3.1.1 - 2026-12-18
+### Version 3.1.1 - 2026-12-19
 
 * Added support for MediaWiki and Wikibase 1.45, 1.46, and 1.47
 
