@@ -5,12 +5,14 @@ set -e
 MW_BRANCH=$1
 EXTENSION_NAME=$2
 
-wget "https://github.com/wikimedia/mediawiki/archive/refs/heads/$MW_BRANCH.tar.gz" -nv
-
-tar -zxf $MW_BRANCH.tar.gz
-mv mediawiki-$MW_BRANCH mediawiki
+# Clone rather than download a tarball: tarballs leave out phpunit.xml.template,
+# from which MediaWiki 1.46 and later generate their PHPUnit config.
+git clone --depth=1 --branch="$MW_BRANCH" https://github.com/wikimedia/mediawiki.git mediawiki
 
 cd mediawiki
+
+# Wikibase 1.45 and later require wmde/php-vuejs-templating 2.2, which has only beta releases.
+composer config minimum-stability beta
 
 composer install
 php maintenance/install.php --dbtype sqlite --dbuser root --dbname mw --dbpath $(pwd) --pass AdminPassword WikiName AdminUser
@@ -45,12 +47,3 @@ cat <<EOT >> composer.local.json
 	}
 }
 EOT
-
-cd extensions
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/Wikibase --branch=$MW_BRANCH -j8
-
-cd Wikibase
-git submodule set-url view/lib/wikibase-serialization https://github.com/wmde/WikibaseSerializationJavaScript.git
-git submodule set-url view/lib/wikibase-data-values https://github.com/wmde/DataValuesJavaScript.git
-git submodule set-url view/lib/wikibase-data-model https://github.com/wmde/WikibaseDataModelJavaScript.git
-git submodule sync && git submodule init && git submodule update --recursive
