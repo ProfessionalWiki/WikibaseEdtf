@@ -1,0 +1,11 @@
+{
+	"@metadata": {
+		"authors": [
+			"Volvox"
+		]
+	},
+	"wbedtf-desc": "Ënnerstëtzt den EDTF-Standard ënner Wikibase duerch en eegenen Datentyp",
+	"datatypes-type-edtf": "EDTF-Datum/Zäit",
+	"wikibase-listdatatypes-edtf-head": "EDTF-Datum/Zäit",
+	"wikibase-listdatatypes-edtf-body": "<p>En Datum oder Zäitpunkt am [https://www.loc.gov/standards/datetime/ „Extended-Date/Time-Format“ (EDTF)].</p><p>Dëst Format ass disponibel, well d'[https://github.com/ProfessionalWiki/WikibaseEdtf Wikibase-EDTF-Erweiderung] aktivéiert ass. Kuckt d'[https://professional.wiki/en/extension/wikibase-edtf Dokumentatioun] vun der Erweiderung, fir méi Informatiounen iwwer de Gebrauch ze kréien.</p>"
+}
