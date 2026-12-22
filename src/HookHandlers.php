@@ -25,6 +25,9 @@ final class HookHandlers {
 			'parser-factory-callback' => function() {
 				return WikibaseEdtf::getGlobalInstance()->getParser();
 			},
+			'normalizer-factory-callback' => function() {
+				return WikibaseEdtf::getGlobalInstance()->getNormalizer();
+			},
 			'formatter-factory-callback' => function( string $format, FormatterOptions $options ) {
 				return WikibaseEdtf::getGlobalInstance()->getFormatter( $format, $options );
 			},

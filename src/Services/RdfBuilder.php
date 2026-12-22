@@ -5,6 +5,7 @@ declare( strict_types = 1 );
 namespace Wikibase\EDTF\Services;
 
 use DataValues\TimeValue;
+use Wikibase\DataModel\Entity\PropertyId;
 use Wikibase\DataModel\Snak\PropertyValueSnak;
 use Wikibase\Repo\Rdf\Values\TimeRdfBuilder;
 use Wikibase\Repo\Rdf\ValueSnakRdfBuilder;
@@ -14,10 +15,16 @@ class RdfBuilder implements ValueSnakRdfBuilder {
 
 	private TimeRdfBuilder $timeRdfBuilder;
 	private TimeValueBuilder $timeValueBuilder;
+	private Normalizer $normalizer;
 
-	public function __construct( TimeRdfBuilder $timeRdfBuilder, TimeValueBuilder $timeValueBuilder ) {
+	public function __construct(
+		TimeRdfBuilder $timeRdfBuilder,
+		TimeValueBuilder $timeValueBuilder,
+		Normalizer $normalizer
+	) {
 		$this->timeRdfBuilder = $timeRdfBuilder;
 		$this->timeValueBuilder = $timeValueBuilder;
+		$this->normalizer = $normalizer;
 	}
 
 	/**
@@ -28,10 +35,12 @@ class RdfBuilder implements ValueSnakRdfBuilder {
 	 * @param PropertyValueSnak $edtfSnak
 	 */
 	public function addValue( RdfWriter $writer, $propertyValueNamespace, $propertyValueLName, $dataType, $snakNamespace, PropertyValueSnak $edtfSnak ) {
-		$writer->say( $propertyValueNamespace, $propertyValueLName )
-			->value( $edtfSnak->getDataValue()->getValue(), 'xsd', 'edtf' );
+		$edtf = $this->normalizer->normalize( $edtfSnak->getDataValue() )->getValue();
 
-		foreach ( $this->edtfSnakToTimeSnaks( $edtfSnak ) as $timeValueSnak ) {
+		$writer->say( $propertyValueNamespace, $propertyValueLName )
+			->value( $edtf, 'xsd', 'edtf' );
+
+		foreach ( $this->edtfToTimeSnaks( $edtf, $edtfSnak->getPropertyId() ) as $timeValueSnak ) {
 			$this->timeRdfBuilder->addValue(
 				$writer,
 				$propertyValueNamespace,
@@ -46,13 +55,10 @@ class RdfBuilder implements ValueSnakRdfBuilder {
 	/**
 	 * @return PropertyValueSnak[]
 	 */
-	private function edtfSnakToTimeSnaks( PropertyValueSnak $edtfSnak ): array {
+	private function edtfToTimeSnaks( string $edtf, PropertyId $propertyId ): array {
 		return array_map(
-			fn ( TimeValue $time ) => new PropertyValueSnak(
-				$edtfSnak->getPropertyId(),
-				$time
-			),
-			$this->timeValueBuilder->edtfToTimeValues( $edtfSnak->getDataValue()->getValue() )
+			fn ( TimeValue $time ) => new PropertyValueSnak( $propertyId, $time ),
+			$this->timeValueBuilder->edtfToTimeValues( $edtf )
 		);
 	}
 

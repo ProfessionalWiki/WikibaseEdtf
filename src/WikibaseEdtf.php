@@ -9,6 +9,7 @@ use ValueFormatters\FormatterOptions;
 use ValueFormatters\ValueFormatter;
 use ValueValidators\ValueValidator;
 use Wikibase\EDTF\Services\HumanizingHtmlFormatter;
+use Wikibase\EDTF\Services\Normalizer;
 use Wikibase\EDTF\Services\Parser;
 use Wikibase\EDTF\Services\PlainFormatter;
 use Wikibase\EDTF\Services\RdfBuilder;
@@ -48,6 +49,7 @@ class WikibaseEdtf {
 		switch ( ( new SnakFormat() )->getBaseFormat( $format ) ) {
 			case SnakFormatter::FORMAT_HTML:
 				return new HumanizingHtmlFormatter(
+					$this->getNormalizer(),
 					EdtfFactory::newParser(),
 					EdtfFactory::newStructuredHumanizerForLanguage( $options->getOption( 'lang' ), 'en' )
 				);
@@ -58,7 +60,11 @@ class WikibaseEdtf {
 	}
 
 	public function getParser(): Parser {
-		return new Parser( EdtfFactory::newParser() );
+		return new Parser( $this->getNormalizer() );
+	}
+
+	public function getNormalizer(): Normalizer {
+		return new Normalizer();
 	}
 
 	public function getValidator(): ValueValidator {
@@ -73,7 +79,8 @@ class WikibaseEdtf {
 			),
 			new TimeValueBuilder(
 				EdtfFactory::newParser()
-			)
+			),
+			$this->getNormalizer()
 		);
 	}
 

@@ -14,10 +14,12 @@ use MediaWiki\Html\Html;
 
 class HumanizingHtmlFormatter implements ValueFormatter {
 
+	private Normalizer $normalizer;
 	private EdtfParser $parser;
 	private StructuredHumanizer $humanizer;
 
-	public function __construct( EdtfParser $parser, StructuredHumanizer $humanizer ) {
+	public function __construct( Normalizer $normalizer, EdtfParser $parser, StructuredHumanizer $humanizer ) {
+		$this->normalizer = $normalizer;
 		$this->parser = $parser;
 		$this->humanizer = $humanizer;
 	}
@@ -27,36 +29,35 @@ class HumanizingHtmlFormatter implements ValueFormatter {
 			throw new InvalidArgumentException( 'Data value type mismatch. Expected a StringValue.' );
 		}
 
-		return $this->warpInEdtfDiv( $this->formatString( $edtf->getValue() ) );
+		return $this->warpInEdtfDiv(
+			$this->buildPlainValueHtml( $edtf->getValue() )
+				. $this->buildHumanization( $this->normalizer->normalize( $edtf )->getValue() )
+		);
 	}
 
-	private function formatString( string $edtfString ): string {
+	private function buildHumanization( string $edtfString ): string {
 		$parseResult = $this->parser->parse( $edtfString );
 
 		if ( !$parseResult->isValid() ) {
 			// TODO: could show the value is not understood
-			return $this->buildPlainValueHtml( $edtfString );
+			return '';
 		}
 
 		$humanizationResult = $this->humanizer->humanize( $parseResult->getEdtfValue() );
 
 		if ( !$humanizationResult->wasHumanized() ) {
-			return $this->buildPlainValueHtml( $edtfString );
+			return '';
 		}
 
 		if ( $humanizationResult->isOneMessage() ) {
 			if ( $edtfString === $humanizationResult->getSimpleHumanization() ) {
-				return $this->buildPlainValueHtml( $edtfString );
+				return '';
 			}
 
-			return $this->buildPlainValueHtml( $edtfString )
-				. '<br>'
-				. $this->buildHumanizedHtml( $humanizationResult->getSimpleHumanization() );
+			return '<br>' . $this->buildHumanizedHtml( $humanizationResult->getSimpleHumanization() );
 		}
 
-		return $this->buildPlainValueHtml( $edtfString )
-			. '<br>'
-			. $this->buildSetHtml( $humanizationResult );
+		return '<br>' . $this->buildSetHtml( $humanizationResult );
 	}
 
 	private function buildPlainValueHtml( string $edtfString ): string {
