@@ -5,16 +5,15 @@ declare( strict_types = 1 );
 namespace Wikibase\EDTF\Services;
 
 use DataValues\StringValue;
-use EDTF\EdtfParser;
 use ValueParsers\ParseException;
 use ValueParsers\ValueParser;
 
 class Parser implements ValueParser {
 
-	private EdtfParser $edtfParser;
+	private Normalizer $normalizer;
 
-	public function __construct( EdtfParser $edtfParser ) {
-		$this->edtfParser = $edtfParser;
+	public function __construct( Normalizer $normalizer ) {
+		$this->normalizer = $normalizer;
 	}
 
 	/**
@@ -23,7 +22,7 @@ class Parser implements ValueParser {
 	 * @return StringValue
 	 */
 	public function parse( $value ): StringValue {
-		return new StringValue( $value );
+		return $this->normalizer->normalize( new StringValue( $value ) );
 	}
 
 }

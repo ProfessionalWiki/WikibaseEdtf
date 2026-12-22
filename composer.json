@@ -42,7 +42,7 @@
 	"require": {
 		"php": ">=7.4",
 		"composer/installers": "^2|^1.0.1",
-		"professional-wiki/edtf": "^4.0.0|^3.2.0"
+		"professional-wiki/edtf": "^4.1.0|^3.2.0"
 	},
 	"config": {
 		"allow-plugins": {

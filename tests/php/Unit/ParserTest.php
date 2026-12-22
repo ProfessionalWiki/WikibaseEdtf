@@ -4,8 +4,8 @@ declare( strict_types = 1 );
 
 namespace Wikibase\EDTF\Tests\Unit;
 
-use EDTF\EdtfFactory;
 use PHPUnit\Framework\TestCase;
+use Wikibase\EDTF\Services\Normalizer;
 use Wikibase\EDTF\Services\Parser;
 
 /**
@@ -23,7 +23,7 @@ class ParserTest extends TestCase {
 	}
 
 	private function newParser(): Parser {
-		return new Parser( EdtfFactory::newParser() );
+		return new Parser( new Normalizer() );
 	}
 
 	public function testNonStringCausesInvalidArgumentException() {

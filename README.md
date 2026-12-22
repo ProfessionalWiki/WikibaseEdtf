@@ -14,6 +14,7 @@ Wikibase EDTF is an open-source project that was made possible with the financia
 You can find a demo of this extension at https://edtf.wikibase.wiki
 
 - [Usage](#usage)
+	- [Entering values](#entering-values)
 	- [RDF export](#rdf-export)
 - [Installation](#installation)
 - [Running the tests](#running-the-tests)
@@ -22,6 +23,20 @@ You can find a demo of this extension at https://edtf.wikibase.wiki
 ## Usage
 
 <a href="https://www.youtube.com/watch?v=U5ndjtuDPf8"><img src=".github/youtube.png" width="430px" title="Play video" /></a>
+
+### Entering values
+
+Wikibase EDTF corrects [spaces next to separators, letter case, and `?~`][EDTF normalizing] in values that are typed or
+written through the Action API: `[2020, 2021]` is stored as `[2020,2021]`, `20xx` as `20XX`, and `1950?~` as `1950%`. It
+refuses other values that are not valid EDTF, such as `-2` (2 BCE or 3 BCE).
+
+This needs version 4.1 or later of the EDTF library, which Composer installs on PHP 8.2 or later. Version 3.x of the
+library accepts more values, and none are corrected.
+
+Values stored before in such a form keep their text until someone edits their statement in the user interface, which
+corrects them. Until then, the page shows a readable date next to that text, and the RDF export contains valid EDTF.
+
+On Wikibase 1.40 and 1.41, only typed values are corrected, and an edit that keeps such an old value is refused.
 
 ### RDF export
 
@@ -68,7 +83,7 @@ COMPOSER=composer.local.json composer require --no-update professional-wiki/wiki
 If you have MediaWiki 1.39, 1.38, or 1.37, use `^2.0.0`. If you have MediaWiki 1.36 or earlier, use `^1.2.0`.
 
 ```shell script
-composer update professional-wiki/wikibase-edtf --no-dev -o
+composer update professional-wiki/wikibase-edtf --with-dependencies --no-dev -o
 ```
 
 **Enabling the extension**
@@ -87,6 +102,16 @@ You can verify the extension was enabled successfully by opening your wiki's "Sp
 * PHP tests on MediaWiki 1.46 or later: `composer phpunit -- extensions/WikibaseEdtf/tests/`
 
 ## Release notes
+
+### Version 3.2.0 - TBD
+
+* Added [correction of values that are almost valid EDTF](#entering-values): `[2020, 2021]` is now stored as
+  `[2020,2021]`, and `20xx` as `20XX`
+* Fixed such values, when stored before, showing no humanization, exporting no `xsd:dateTime`, and blocking edits that
+  keep them with EDTF 4.x. You no longer need to correct them before upgrading from EDTF 3.x. Other values that EDTF 4.x
+  rejects, such as `12` and `1950 ?`, still need [correcting](#version-310---2026-12-17)
+* Changed the RDF export to contain valid EDTF for such values
+* Raised the minimum EDTF 4.x version to 4.1. Run `composer update` with `--with-dependencies` to update EDTF as well
 
 ### Version 3.1.1 - 2026-12-19
 
@@ -152,6 +177,7 @@ You can verify the extension was enabled successfully by opening your wiki's "Sp
 
 [Professional Wiki]: https://professional.wiki
 [EDTF]: https://www.loc.gov/standards/datetime/
+[EDTF normalizing]: https://github.com/ProfessionalWiki/EDTF#normalizing
 [EDTF 4 release notes]: https://github.com/ProfessionalWiki/EDTF#version-400---2026-12-17
 [Wikibase]: https://wikibase.consulting/what-is-wikibase/
 [Wikibase hosting]: https://professional.wiki/en/hosting/wikibase
